@@ -60,3 +60,12 @@ base y su `.env`, registrar sus catálogos en `config/catalogos.php`, sus permis
 - `APP_ENV=production`, `APP_DEBUG=false`, HTTPS, contraseñas reales en `DB_*`.
 - Detrás de un proxy inverso (nginx) configure `TrustProxies`.
 - SMTP real para el correo de recuperación; copias de seguridad de la base y de `storage/app/private` (archivos).
+
+## Datos de prueba (seeders)
+
+1. En `.env` define `SUPERADMIN_PASSWORD=<la contraseña que quieras>`. Si la dejas vacía, `db:seed` genera una y la muestra una sola vez.
+2. `php artisan migrate --seed` crea roles, permisos, menú, el usuario `superadmin@emi.edu.bo` y deja cargado el reglamento 2025
+   (47 tiempos de servicio y 301 requisitos) con `Reglamento2025Seeder`, que se puede repetir sin duplicar.
+3. El **texto** del reglamento (para ver los capítulos en la pantalla de Reglamento) no está en el repositorio porque es RESERVADO.
+   Pídelo por un canal privado y cárgalo con `php artisan reglamentos:cargar-texto <carpeta> --anio=2025 ...`.
+   Los requisitos y tiempos funcionan sin él.

@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             PermissionSeeder::class,
             MenuItemSeeder::class,
+            Reglamento2025Seeder::class,
         ]);
 
         // La contraseña no vive en el código: se toma de SUPERADMIN_PASSWORD o se genera una y se muestra una sola vez.
