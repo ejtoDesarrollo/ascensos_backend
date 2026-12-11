@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
@@ -24,10 +25,17 @@ class DatabaseSeeder extends Seeder
             MenuItemSeeder::class,
         ]);
 
+        // La contraseña no vive en el código: se toma de SUPERADMIN_PASSWORD o se genera una y se muestra una sola vez.
+        $password = env('SUPERADMIN_PASSWORD') ?: Str::password(16);
+
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'superadmin@emi.edu.bo',
-            'password' => 'Emi2026*',
+            'password' => $password,
         ])->assignRole(Role::findByName('SuperAdmin', 'api'));
+
+        if (! env('SUPERADMIN_PASSWORD')) {
+            $this->command?->warn("Superadmin superadmin@emi.edu.bo creado con la contraseña generada: {$password}");
+        }
     }
 }
