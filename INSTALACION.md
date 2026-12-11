@@ -1,0 +1,62 @@
+# Instalación del backend base (startup)
+
+API REST en **Laravel 13** con **Passport** (OAuth2) y **spatie/permission**, sobre **PostgreSQL**. Documentación de la API
+en `/docs/api` (Scramble). Es la base de la que se copia el backend de cada sistema DGAFE (`<sistema>backend.test`);
+su frontend hermano es `startup-frontend`.
+
+## Qué trae
+- Inicio de sesión (OAuth2, renovación de token) y cuenta del usuario: perfil, cambio y recuperación de contraseña por
+  correo, preferencias de interfaz.
+- Administración de usuarios, roles, permisos y menú (permisos `modulo.accion`, guard `api`).
+- Roles: `SuperAdmin`, `administrador`, `responsable`, `operador`. `responsable` y `operador` empiezan sin permisos.
+- Piezas listas para usar: `ApiTrait` (filtros, orden, paginación), auditoría (`RegistraAuditoria`), archivos privados
+  (`Archivo`, permisos `archivos.*`) y **catálogos genéricos** (se registran en `config/catalogos.php`).
+
+## Requisitos
+- PHP 8.3 o superior (el entorno de desarrollo usa 8.4) con `pdo_pgsql`, `mbstring`, `zip`, `intl`, `bcmath`,
+  `fileinfo`, `xml` y `dom`.
+- Composer 2 y PostgreSQL 16 o superior (en desarrollo, 18).
+- Un servidor de correo SMTP (en desarrollo, Mailpit).
+
+## Pasos
+
+```bash
+git clone <URL-del-repositorio> startup
+cd startup
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+Edite `.env`: `APP_NAME`, `APP_URL`, `DB_*` (la base debe existir vacía), `MAIL_*`, `FRONTEND_URL` (a donde apuntan los
+enlaces del correo) y `CORS_ALLOWED_ORIGINS` (orígenes del frontend, separados por coma).
+
+```bash
+php artisan migrate --seed          # tablas, roles, permisos, menú y el usuario superadmin
+
+# Llaves y cliente de OAuth2 (las llaves NO se guardan en el repositorio ni en el .env.example)
+php artisan passport:keys
+php artisan passport:client --password --no-interaction
+#   Copie el «Client ID» y el «Client secret» a .env:
+#     PASSPORT_PASSWORD_CLIENT_ID=...
+#     PASSPORT_PASSWORD_CLIENT_SECRET=...
+php artisan config:clear
+```
+
+El seeder crea `superadmin@emi.edu.bo` (la contraseña está en `database/seeders/DatabaseSeeder.php`): **cámbiela** al
+instalar en un servidor real.
+
+## Comprobar
+```bash
+php artisan test        # usa SQLite en memoria; no toca la base real
+```
+
+## Crear el backend de un sistema nuevo
+Ver `Documentacion/07-Reconstruccion/08-receta-nuevo-sistema.md`: copiar esta carpeta a `<sistema>backend.test`, crear su
+base y su `.env`, registrar sus catálogos en `config/catalogos.php`, sus permisos en `PermissionSeeder` y su menú en
+`MenuItemSeeder`.
+
+## Producción
+- `APP_ENV=production`, `APP_DEBUG=false`, HTTPS, contraseñas reales en `DB_*`.
+- Detrás de un proxy inverso (nginx) configure `TrustProxies`.
+- SMTP real para el correo de recuperación; copias de seguridad de la base y de `storage/app/private` (archivos).
