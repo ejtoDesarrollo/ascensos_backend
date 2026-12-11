@@ -23,13 +23,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# RESERVADO: contenido del reglamento de ascensos (no se sube al repositorio).
-# Los seeders cargan requisitos y tiempos del reglamento; sus pruebas fijan esos mismos datos.
-/database/seeders/Requisitos*2025Seeder.php
-/database/seeders/TiemposServicio2025Seeder.php
-/database/seeders/Concerns/CargaRequisitosEspecificos.php
-/tests/Feature/Requisitos*Test.php
-/tests/Feature/TiemposServicioTest.php
-/tests/Feature/ConsultaDeRequisitosTest.php
-/tests/Feature/ReglasEnJsonTest.php
+# RESERVADO: los textos completos del reglamento de ascensos y su JSON no se suben.
+# Los seeders y pruebas de requisitos/tiempos sí van en el repositorio (privado, acordado con el equipo).
 /storage/app/private/
