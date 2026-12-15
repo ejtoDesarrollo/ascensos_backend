@@ -10,7 +10,7 @@ API REST construida con Laravel 12 y autenticación OAuth2 mediante Laravel Pass
 
 - PHP >= 8.2
 - Composer
-- SQLite (o MySQL/PostgreSQL si se configura)
+- PostgreSQL (el sistema y las pruebas)
 - Node.js >= 18 (opcional, solo si se trabaja con assets frontend)
 
 ---
@@ -52,7 +52,7 @@ CORS_ALLOWED_ORIGINS=http://tu-frontend.com,http://otro-origen.com
 CORS_SUPPORTS_CREDENTIALS=false
 ```
 
-> Si usas MySQL en lugar de SQLite, descomenta y configura las variables `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD`, y cambia `DB_CONNECTION=mysql`.
+> La base es PostgreSQL (`DB_CONNECTION=pgsql`). Las pruebas usan sus propias bases locales `*_testing`: ver `INSTALACION.md`.
 
 ### 4. Instalar dependencias
 

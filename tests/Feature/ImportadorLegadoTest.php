@@ -12,8 +12,7 @@ use Spatie\Permission\Models\Role;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    config(['database.connections.legado' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '']]);
-    DB::purge('legado');
+    baseLegadoDePrueba();
     (new RoleSeeder)->run();
 
     // La base vieja tiene las mismas tablas y columnas, salvo `grado_anterio_id`; se arma desde las tablas nuevas.
@@ -23,7 +22,12 @@ beforeEach(function () {
         Schema::connection('legado')->create($tabla, function (Blueprint $table) use ($tabla, $clave) {
             foreach (Schema::getColumnListing($tabla) as $columna) {
                 $columna = $columna === 'grado_anterior_id' ? 'grado_anterio_id' : $columna;
-                $columna === $clave ? $table->integer($columna)->primary() : $table->text($columna)->nullable();
+                match (true) {
+                    $columna === $clave => $table->integer($columna)->primary(),
+                    // Como en el origen: PostgreSQL no compara `users.id` (entero) con texto.
+                    $columna === 'user_id' => $table->integer($columna)->nullable(),
+                    default => $table->text($columna)->nullable(),
+                };
             }
         });
     }

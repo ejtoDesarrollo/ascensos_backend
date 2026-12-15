@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
@@ -54,4 +56,16 @@ function usuarioConRol(string $rol): User
     $user->assignRole(Role::findByName($rol, 'api'));
 
     return $user;
+}
+
+/**
+ * Apunta la conexión `legado` (origen de las importaciones) a la base PostgreSQL de pruebas `<base>_legado` y la deja vacía.
+ * No entra en la transacción de RefreshDatabase, por eso se borran sus tablas al empezar cada prueba.
+ */
+function baseLegadoDePrueba(): void
+{
+    $base = config('database.connections.'.config('database.default'));
+    config(['database.connections.legado' => [...$base, 'database' => str_replace('_testing', '_legado_testing', $base['database'])]]);
+    DB::purge('legado');
+    Schema::connection('legado')->dropAllTables();
 }

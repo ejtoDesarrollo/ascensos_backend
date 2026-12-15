@@ -99,15 +99,6 @@ abstract class ImportadorBase
 
         $tablas = $this->tablasAVaciar();
 
-        if (DB::getDriverName() !== 'pgsql') {
-            // Las pruebas corren en SQLite, que no tiene TRUNCATE.
-            foreach ($tablas as $tabla) {
-                DB::table($tabla)->delete();
-            }
-
-            return;
-        }
-
         [$truncar, $borrar] = $this->repartirVaciado($tablas, $this->llavesForaneas());
 
         if ($truncar !== []) {

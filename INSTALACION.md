@@ -46,10 +46,25 @@ php artisan config:clear
 El seeder crea `superadmin@emi.edu.bo` (la contraseña está en `database/seeders/DatabaseSeeder.php`): **cámbiela** al
 instalar en un servidor real.
 
-## Comprobar
+## Comprobar (pruebas en PostgreSQL)
+
+Las pruebas usan PostgreSQL, igual que el sistema, en dos bases **locales** que se borran y recrean en cada corrida:
+`ascensos_testing` y `ascensos_legado_testing` (esta simula la base de origen del importador). Créelas una vez:
+
 ```bash
-php artisan test        # usa SQLite en memoria; no toca la base real
+docker compose exec postgres createdb -U ascensos ascensos_testing
+docker compose exec postgres createdb -U ascensos ascensos_legado_testing
 ```
+
+Cree `backend/.env.testing` (no se sube a git) copiando su `.env` con la base **local** (`DB_HOST=postgres`, usuario y clave
+de `docker/.env`) y `APP_ENV=testing`. `phpunit.xml` fuerza `DB_DATABASE=ascensos_testing`.
+
+```bash
+php artisan test
+```
+
+Candado: `tests/TestCase.php` detiene las pruebas si la base no termina en `_testing` o el host no es local
+(`postgres`, `127.0.0.1`, `localhost`). Así nunca tocan la base compartida del servidor.
 
 ## Crear el backend de un sistema nuevo
 Ver `Documentacion/07-Reconstruccion/08-receta-nuevo-sistema.md`: copiar esta carpeta a `<sistema>backend.test`, crear su

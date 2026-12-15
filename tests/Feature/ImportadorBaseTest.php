@@ -45,8 +45,7 @@ class ImportadorDePrueba extends ImportadorBase
 }
 
 beforeEach(function () {
-    config(['database.connections.legado' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '']]);
-    DB::purge('legado');
+    baseLegadoDePrueba();
 
     Schema::create('frutas', function (Blueprint $table): void {
         $table->integer('id')->primary();

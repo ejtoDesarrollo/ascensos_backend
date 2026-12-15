@@ -57,7 +57,8 @@ it('reemplaza la sección enviada y conserva las otras', function () {
 
     $this->putJson('/api-v1/auth/preferencias', ['tema' => ['modo' => 'dark']])->assertOk();
 
-    expect($usuario->fresh()->preferencias)->toBe(['otra_seccion' => ['a' => 1], 'tema' => ['modo' => 'dark']]);
+    // jsonb no conserva el orden de las claves: se compara el contenido.
+    expect($usuario->fresh()->preferencias)->toEqual(['otra_seccion' => ['a' => 1], 'tema' => ['modo' => 'dark']]);
 });
 
 it('cada usuario guarda las suyas sin afectar a los demás', function () {
