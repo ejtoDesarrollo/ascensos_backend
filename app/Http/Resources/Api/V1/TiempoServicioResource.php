@@ -15,8 +15,10 @@ class TiempoServicioResource extends JsonResource
         return [
             'id' => $this->id,
             'escalafon' => $this->escalafon,
+            'escalafon_id' => $this->escalafon_id,
             'categoria' => $this->categoria,
             'grado' => $this->grado,
+            'grado_id' => $this->grado_id,
             'grado_abreviatura' => $this->grado_abreviatura,
             'anios' => $this->anios,
             'condicion' => $this->condicion,

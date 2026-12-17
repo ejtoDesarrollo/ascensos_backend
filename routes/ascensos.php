@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Ascensos\ConvocatoriaController;
+use App\Http\Controllers\Api\V1\Ascensos\EscalafonController;
 use App\Http\Controllers\Api\V1\Ascensos\PersonaAscensoController;
 use App\Http\Controllers\Api\V1\Ascensos\ProyeccionAscensoController;
 use App\Http\Controllers\Api\V1\Ascensos\ReglamentoController;
@@ -29,3 +30,7 @@ Route::get('reglamentos/{reglamento}/secciones/{seccion}/contenido', [Reglamento
 Route::get('reglamentos/{reglamento}/buscar', [ReglamentoController::class, 'buscar'])->name('reglamentos.buscar');
 Route::get('reglamentos/{reglamento}/requisitos', [RequisitoReglamentoController::class, 'index'])->name('reglamentos.requisitos');
 Route::get('reglamentos/{reglamento}/tiempos-servicio', [RequisitoReglamentoController::class, 'tiempos'])->name('reglamentos.tiempos');
+Route::get('reglamentos/{reglamento}/requisitos-por-grado', [RequisitoReglamentoController::class, 'porGrado'])->name('reglamentos.requisitos-por-grado');
+
+// Catálogo de escalafones y grados (ids de la API de personal)
+Route::get('escalafones', [EscalafonController::class, 'index'])->name('escalafones.index');
