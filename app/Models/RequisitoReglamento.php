@@ -18,7 +18,7 @@ class RequisitoReglamento extends Model
     protected $table = 'requisitos_reglamento';
 
     protected $fillable = [
-        'reglamento_id', 'seccion_id', 'tipo', 'escalafon', 'categoria', 'grado_origen', 'grado_destino', 'area', 'parametros', 'clave', 'codigo', 'orden', 'descripcion', 'documento', 'emisor', 'validacion', 'vigencia_dias', 'aplica_a', 'nota',
+        'reglamento_id', 'seccion_id', 'tipo', 'escalafon', 'escalafon_id', 'categoria', 'subescalafon_id', 'grado_origen', 'grado_origen_id', 'grado_destino', 'grado_destino_id', 'area', 'parametros', 'clave', 'codigo', 'orden', 'descripcion', 'documento', 'emisor', 'validacion', 'vigencia_dias', 'aplica_a', 'nota',
     ];
 
     protected function casts(): array

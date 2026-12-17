@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             PermissionSeeder::class,
             MenuItemSeeder::class,
+            CatalogoPersonalSeeder::class,
             Reglamento2025Seeder::class,
         ]);
 

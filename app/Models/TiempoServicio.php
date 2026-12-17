@@ -10,7 +10,7 @@ class TiempoServicio extends Model
 {
     protected $table = 'tiempos_servicio';
 
-    protected $fillable = ['reglamento_id', 'escalafon', 'categoria', 'grado', 'grado_abreviatura', 'anios', 'condicion', 'tabla', 'orden'];
+    protected $fillable = ['reglamento_id', 'escalafon', 'escalafon_id', 'categoria', 'subescalafon_id', 'grado', 'grado_id', 'grado_abreviatura', 'anios', 'condicion', 'tabla', 'orden'];
 
     protected function casts(): array
     {
